@@ -189,7 +189,7 @@ const HeroSection = ({
               <img
                 alt="Portrait of Srishti Agrawal"
                 className="w-80 h-80 rounded-full object-cover border-4 border-white/40 shadow-2xl relative"
-                src="/public/srishti.jpg"
+                src="/srishti.jpg"
               />
             </div>
           </motion.div>
