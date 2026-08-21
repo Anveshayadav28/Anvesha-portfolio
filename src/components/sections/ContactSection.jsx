@@ -43,12 +43,9 @@ const ContactSection = ({ handleNotImplemented, toast }) => {
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
-      toast({
-        title: "🚧 Contact Form Not Implemented",
-        description:
-          "This feature isn't active yet, but you can reach out to me directly at srishti19ag@gmail.com!",
-        duration: 5000,
-      });
+      alert(
+        "Thanks for reaching out! You can also contact me directly at anveshayadav396@gmail.com"
+      );
       setFormData({ name: "", email: "", subject: "", message: "" });
     }, 1000);
   };
@@ -81,13 +78,13 @@ const ContactSection = ({ handleNotImplemented, toast }) => {
           >
             <h3 className="text-3xl font-bold">Let's Connect</h3>
             <p className="text-gray-300 text-lg">
-              I'm always excited to discuss new projects, creative ideas, or
-              opportunities to be part of an innovative team. Feel free to reach
-              out.
+              I'm always open to discussing new research opportunities, exciting
+              projects, or just a good conversation about AI and technology.
+              Feel free to reach out.
             </p>
             <div className="space-y-6">
               <motion.a
-                href="mailto:srishti19ag@gmail.com"
+                href="mailto:anveshayadav396@gmail.com"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
@@ -100,7 +97,7 @@ const ContactSection = ({ handleNotImplemented, toast }) => {
                 <div>
                   <div className="font-medium">Email</div>
                   <span className="text-gray-400 hover:text-white transition-colors">
-                    srishti19ag@gmail.com
+                    anveshayadav396@gmail.com
                   </span>
                 </div>
               </motion.a>

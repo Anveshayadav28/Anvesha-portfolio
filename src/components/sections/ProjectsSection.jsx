@@ -5,71 +5,65 @@ import { Github, ExternalLink } from "lucide-react";
 const ProjectsSection = ({ handleNotImplemented }) => {
   const [filter, setFilter] = useState("all");
 
+  // Projects with a live URL come first, as requested
   const projects = [
     {
       id: 1,
-      title: "NextStep-AI",
+      title: "ASHA — AI Career Guidance Chatbot",
       description:
-        "An AI-powered platform featuring resume building, AI-driven interview preparation, and cover letter management to help prepare for their interviews.",
-      tech: [
-        "React",
-        "Node.js",
-        "Prisma + Neon (PostgreSQL)",
-        "Express",
-        " Tailwind CSS",
-        "Shadcn UI",
-      ],
-      category: "mern",
-      github: "https://github.com/srishti19ag/NextStepAI-",
-      live: "https://lnkd.in/dt-8FqBH",
+        "A conversational AI chatbot for personalised student career guidance with multi-turn dialogue and real-time LLM API integration. Built with a React.js frontend and Node.js backend.",
+      tech: ["React.js", "Node.js", "LLM API"],
+      category: "fullstack",
+      live: "https://asha-career-ai.netlify.app/",
     },
     {
       id: 2,
-      title: "AlgoAid",
+      title: "Mandi — Agricultural Marketplace",
       description:
-        "A Chrome extension I built to give you AI-generated hints and full solutions right on the problem page.",
-      tech: ["React", "Node.js", "Gemini/OpenAI API", "TailwindCSS"],
-      category: "mern",
-      github: "https://lnkd.in/d_KqcFrY",
-      // live: "#",
+        "A full-stack web platform connecting farmers and service providers for marketplace access and government scheme information. Containerised with Docker and deployed via a GitHub Actions CI/CD pipeline.",
+      tech: ["React.js", "Node.js", "MongoDB", "Docker", "GitHub Actions"],
+      category: "fullstack",
+      live: "http://51.20.60.217",
     },
     {
       id: 3,
-      title: "MEDINEX",
+      title: "RetinaSense AI",
       description:
-        "A robust web application for early detection of diseases like breast cancer, lung cancer, diabetes etc",
-      tech: ["React", "Node.js", "TailwindCSS", "Python"],
-      category: "mern",
-      // github: "#",
-      // live: "#",
+        "A multi-phase deep learning pipeline for retinal disease detection, progression risk prediction, and biomarker extraction across 9 ophthalmology datasets. Achieves 96.58% classification accuracy and surpasses the AREDS2 clinical benchmark with 0.9751 AUC-ROC.",
+      tech: ["Python", "TensorFlow", "Keras", "PyTorch", "Deep Learning"],
+      category: "ai",
+      github: "https://github.com/Anveshayadav28",
     },
     {
       id: 4,
-      title: "Portfolio Website",
+      title: "VibeForge",
       description:
-        "This very portfolio, built with React, Framer Motion, and TailwindCSS.",
-      tech: ["React", "Framer Motion", "TailwindCSS"],
-      category: "frontend",
-      github: "#",
-      live: "#",
+        "An AI-powered Spotify reimagination featuring intelligent playlist generation and multi-turn AI journaling. Integrates both local (Ollama/Mistral-7B) and cloud-based (Gemini 2.0 Flash) LLMs for a hybrid, privacy-aware music experience.",
+      tech: ["React.js", "Node.js", "Ollama", "Mistral-7B", "Gemini 2.0 Flash"],
+      category: "fullstack",
+      github: "https://github.com/Anveshayadav28",
     },
     {
       id: 5,
-      title: "Weather App",
+      title: "Sickle — Sickle Cell Detection App",
       description:
-        "A React based weather application to find the currennt weather of any place with accuracy.",
-      tech: ["React", "TailwindCSS"],
-      category: "mern",
-      github: "https://github.com/srishti19ag/weatherAppReact",
-      live: "https://weather-app-react-one-kohl.vercel.app",
+        "An offline Android app for sickle cell disease detection from blood smear images, built for rural and zero-connectivity healthcare settings. Combines EfficientNet-B0, YOLOv8, and LSTM in a single on-device inference pipeline via TFLite and ONNX.",
+      tech: ["Kotlin", "TFLite", "ONNX", "EfficientNet-B0", "YOLOv8", "LSTM"],
+      category: "ai",
+      github: "https://github.com/Anveshayadav28",
+    },
+    {
+      id: 6,
+      title: "Hypertension Classification System",
+      description:
+        "An Android application that captures PPG signals via smartphone camera and classifies hypertension in real time using a compressed ML model deployed on-device via TFLite — no internet connection required.",
+      tech: ["Kotlin", "TFLite", "Android Studio", "PPG Signal Processing"],
+      category: "ai",
+      github: "https://github.com/Anveshayadav28",
     },
   ];
 
-  const categories = [
-    // { id: "all", name: "All Projects" },
-    // { id: "mern", name: "MERN Stack" },
-    // { id: "frontend", name: "Frontend" },
-  ];
+  const categories = [];
 
   const filteredProjects =
     filter === "all"
@@ -93,32 +87,8 @@ const ProjectsSection = ({ handleNotImplemented }) => {
             Featured Projects
           </h2>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            A showcase of my recent work and personal projects.
+            A showcase of my recent work across AI/ML and full-stack development.
           </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
-        >
-          {categories.map((category) => (
-            <motion.button
-              key={category.id}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setFilter(category.id)}
-              className={`px-6 py-3 rounded-full transition-all text-sm font-medium ${
-                filter === category.id
-                  ? "bg-white text-black"
-                  : "glass-effect hover:bg-white/10"
-              }`}
-            >
-              {category.name}
-            </motion.button>
-          ))}
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -140,36 +110,38 @@ const ProjectsSection = ({ handleNotImplemented }) => {
                   src="https://images.unsplash.com/photo-1572177812156-58036aae439c"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {project.title === "MEDINEX" ? (
-                    <span className="text-white text-lg font-semibold">
-                      Coming Soon..
-                    </span>
-                  ) : (
-                    <div className="flex space-x-4">
-                      <motion.button
+                  <div className="flex space-x-4">
+                    {project.github && (
+                      <motion.a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        onClick={() => handleNotImplemented(project.github)}
                         className="p-3 bg-white/20 rounded-full backdrop-blur-sm"
                       >
                         <Github size={20} />
-                      </motion.button>
-                      <motion.button
+                      </motion.a>
+                    )}
+                    {project.live && (
+                      <motion.a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        onClick={() => handleNotImplemented(project.live)}
                         className="p-3 bg-white/20 rounded-full backdrop-blur-sm"
                       >
                         <ExternalLink size={20} />
-                      </motion.button>
-                    </div>
-                  )}
+                      </motion.a>
+                    )}
+                  </div>
                 </div>
               </div>
 
               <div className="p-6">
                 <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-                <p className="text-gray-400 mb-4 text-sm h-16">
+                <p className="text-gray-400 mb-4 text-sm leading-relaxed line-clamp-3">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">

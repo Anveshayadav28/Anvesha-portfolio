@@ -4,38 +4,39 @@ import { motion } from "framer-motion";
 const AwardsSection = () => {
   const awards = [
     {
-      title: "Flipkart GRiD 7.0 (2025)",
+      title: "AI/ML Research Intern – IIT Bhilai",
       description:
-        "Cleared multiple rounds, showcasing strong problem-solving and system design skills.",
-      icon: "🏆",
+        "Selected for research at IIT Bhilai's Optics Research Lab, working on AI-integrated optical image encryption — a highly competitive opportunity at a premier institution.",
+      icon: "🏛️",
     },
     {
-      title: "Hackathon Participation",
+      title: "Research Intern – IIIT Naya Raipur",
       description:
-        "Built innovative solutions in college-level hackathons using MERN stack & AI integration.",
-      icon: "💡",
+        "Contributed to biomedical signal processing and Edge AI research at IIIT Naya Raipur, applying ML to real-world healthcare challenges.",
+      icon: "🔬",
     },
     {
-      title: "Data Structures & Algorithms",
+      title: "RetinaSense AI – 96.58% Accuracy",
       description:
-        "Completed Striver’s A2Z DSA Sheet, strengthening concepts in arrays, graphs, and dynamic programming.",
-      icon: "💻",
+        "Built a retinal disease detection pipeline surpassing the published AREDS2 clinical benchmark with an AUC-ROC of 0.9751 across 9 ophthalmology datasets.",
+      icon: "👁️",
     },
     {
-      title: "GSSoC'25 Campus Ambassador",
-      description: "Promoted open source contribution in the campus.",
-      icon: "🤝",
+      title: "Edge AI & On-Device Deployment",
+      description:
+        "Designed and deployed real-time ML inference pipelines (TFLite, ONNX) for zero-connectivity settings — including sickle cell detection and hypertension classification apps.",
+      icon: "📱",
     },
     {
-      title: "Academic Excellence",
+      title: "Full-Stack CI/CD Deployment",
       description:
-        "Consistently performed well in CSE coursework with a focus on Java & Software Development.",
-      icon: "🎓",
+        "Containerised and deployed Mandi, a full-stack agricultural platform, using Docker and a GitHub Actions CI/CD pipeline on a live cloud server.",
+      icon: "🚀",
     },
     {
-      title: "Leadership & Initiative",
+      title: "Leadership & Community",
       description:
-        "Actively involved in college coding clubs & technical communities.",
+        "Active in public speaking, technical communities, and collaborative projects — consistently taking initiative and mentoring peers.",
       icon: "🌟",
     },
   ];
@@ -54,7 +55,7 @@ const AwardsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl lg:text-5xl font-bold gradient-text mb-6">
-            Awards & Achievements
+            Awards &amp; Achievements
           </h2>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
             A showcase of my key accomplishments and milestones.

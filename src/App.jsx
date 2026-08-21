@@ -68,25 +68,29 @@ function App() {
   const socialLinks = [
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/srishti-agrawal-751a7a268",
+      url: "https://www.linkedin.com/in/anvesha-yadav-51389b298/",
+    },
+    {
+      name: "GitHub",
+      url: "https://github.com/Anveshayadav28",
     },
   ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Srishti Agrawal - Undergraduate Portfolio</title>
+        <title>Anvesha Yadav - AI/ML Developer & Full Stack Engineer</title>
         <meta
           name="description"
-          content="Portfolio of Srishti Agrawal, a passionate Computer Science undergraduate with skills in Java, MERN Stack, and DSA. View projects, experience, and connect."
+          content="Portfolio of Anvesha Yadav, a final-year Computer Science student specialising in AI/ML and full-stack development. Research intern at IIT Bhilai and IIIT Naya Raipur."
         />
         <meta
           property="og:title"
-          content="Srishti Agrawal - Undergraduate Portfolio"
+          content="Anvesha Yadav - AI/ML Developer & Full Stack Engineer"
         />
         <meta
           property="og:description"
-          content="Portfolio of Srishti Agrawal, showcasing skills in web development, DSA, and a passion for solving real-world problems through code."
+          content="Portfolio of Anvesha Yadav, showcasing AI/ML projects, full-stack apps, and research in healthcare and Edge AI."
         />
       </Helmet>
 

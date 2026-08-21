@@ -14,10 +14,10 @@ const Footer = ({ scrollToSection, handleNotImplemented, socialLinks }) => {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
             <span className="text-2xl font-bold gradient-text">
-              Srishti Agrawal
+              Anvesha Yadav
             </span>
             <p className="text-gray-400 mt-2">
-              Passionate undergraduate building innovative digital experiences.
+              AI/ML Developer &amp; Full Stack Engineer building impactful, real-world solutions.
             </p>
           </div>
 
@@ -69,7 +69,7 @@ const Footer = ({ scrollToSection, handleNotImplemented, socialLinks }) => {
         </div>
 
         <div className="border-t border-white/10 pt-8 text-center text-gray-400">
-          <p>&copy; 2025 Srishti Agrawal. All rights reserved.</p>
+          <p>&copy; 2026 Anvesha Yadav. All rights reserved.</p>
         </div>
       </div>
     </footer>

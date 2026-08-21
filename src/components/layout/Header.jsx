@@ -41,7 +41,7 @@ const Header = ({
           className="text-xl font-bold gradient-text cursor-pointer"
           onClick={() => scrollToSection("hero")}
         >
-          S.A.
+          A.Y.
         </motion.div>
 
         <nav className="hidden md:flex items-center space-x-8">

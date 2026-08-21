@@ -6,13 +6,21 @@ const ExperienceSection = () => {
   const experiences = [
     {
       id: 1,
-      company: "Glistara Softwares",
-      position: "Intern",
-      duration: "Recent",
-      location: "On-site",
+      company: "IIT Bhilai – ORL",
+      position: "AI/ML Research Intern",
+      duration: "Apr 2026 – Jul 2026",
+      location: "Bhilai",
       description:
-        "Gained hands-on experience in a professional software development environment, contributing to real-world projects and collaborating with a talented team.",
-      logo: "Modern software company logo with abstract shape",
+        "Worked on AI-integrated optical image encryption and related research problems at the Optics Research Lab. Gained hands-on experience applying machine learning techniques to optical and imaging systems in a research-intensive environment.",
+    },
+    {
+      id: 2,
+      company: "IIIT Naya Raipur",
+      position: "Research Intern – Biomedical Signal Processing",
+      duration: "Jun 2025 – Aug 2025",
+      location: "Raipur",
+      description:
+        "Conducted research in biomedical signal processing and Edge AI, focusing on deploying efficient inference pipelines on resource-constrained devices. Contributed to projects targeting real-world healthcare applications.",
     },
   ];
 
@@ -30,7 +38,7 @@ const ExperienceSection = () => {
             Work Experience
           </h2>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            My professional journey and industry exposure.
+            My professional journey and research exposure.
           </p>
         </motion.div>
 
