@@ -1,129 +1,89 @@
-import React, { useState, useEffect } from "react";
-import { Helmet } from "react-helmet";
-import { motion, useScroll, useTransform } from "framer-motion";
-// import { Toaster } from "./components/ui/toaster";
+import { useCallback, useRef, useState } from "react";
+import Desk from "@/Desk";
+import Contact from "@/Contact";
+import { about, chai, experience, hero, links, projects, skills } from "@/content";
 
-// import { useToast } from "@/components/ui/use-toast";
+const Out = ({ href, children, ...rest }) => <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;
 
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import AwardsSection from "@/components/sections/AwardsSection";
-import ContactSection from "@/components/sections/ContactSection";
-import FloatingParticles from "@/components/effects/FloatingParticles";
-import CursorGlow from "@/components/effects/CursorGlow";
-
-function App() {
-  const [isDark, setIsDark] = useState(true);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  // const { toast } = useToast();
-
-  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.remove("light");
-    } else {
-      document.documentElement.classList.add("light");
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMenuOpen(false);
-    }
-  };
-
-  const handleNotImplemented = (url) => {
-    if (url && url !== "#") {
-      window.open(url, "_blank", "noopener,noreferrer");
-    } else {
-      toast({
-        title: "🚧 Feature Coming Soon!",
-        description:
-          "This feature isn't implemented yet—but don't worry! You can request it in your next prompt! 🚀",
-        duration: 3000,
-      });
-    }
-  };
-
-  const headerProps = {
-    isDark,
-    toggleTheme,
-    isMenuOpen,
-    setIsMenuOpen,
-    scrollToSection,
-  };
-
-  const socialLinks = [
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/anvesha-yadav-51389b298/",
-    },
-    {
-      name: "GitHub",
-      url: "https://github.com/Anveshayadav28",
-    },
-  ];
-
+export default function App() {
+  const api = useRef(null);
+  const [lamp, setLamp] = useState(true);
+  const onLamp = useCallback((on) => setLamp(on), []);
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Helmet>
-        <title>Anvesha Yadav - AI/ML Developer & Full Stack Engineer</title>
-        <meta
-          name="description"
-          content="Portfolio of Anvesha Yadav, a final-year Computer Science student specialising in AI/ML and full-stack development. Research intern at IIT Bhilai and IIIT Naya Raipur."
-        />
-        <meta
-          property="og:title"
-          content="Anvesha Yadav - AI/ML Developer & Full Stack Engineer"
-        />
-        <meta
-          property="og:description"
-          content="Portfolio of Anvesha Yadav, showcasing AI/ML projects, full-stack apps, and research in healthcare and Edge AI."
-        />
-      </Helmet>
-
-      <motion.div className="scroll-progress" style={{ scaleX }} />
-      <CursorGlow />
-      <FloatingParticles />
-
-      <Header {...headerProps} />
-
+    <>
+      <a className="skip" href="#work">Skip to projects</a>
+      <Desk api={api} onLamp={onLamp} />
+      <header>
+        <a href="#top">Anvesha</a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" className="lamp" role="switch" aria-checked={lamp} aria-label="Desk lamp" onClick={() => api.current?.toggleLamp()}><span /></button>
+      </header>
       <main>
-        <HeroSection
-          scrollToSection={scrollToSection}
-          handleNotImplemented={handleNotImplemented}
-          socialLinks={socialLinks}
-        />
-        <AboutSection />
-        <ProjectsSection handleNotImplemented={handleNotImplemented} />
-        <ExperienceSection />
-        <AwardsSection />
-        <ContactSection
-          handleNotImplemented={handleNotImplemented}
-          // toast={toast}
-        />
-      </main>
+        <section className="hero" id="top" data-stop="hero">
+          <h1>Anvesha Yadav</h1>
+          <p>{hero.lead}</p>
+          <a className="btn" href="#work">See my work</a>
+        </section>
 
-      <Footer
-        scrollToSection={scrollToSection}
-        handleNotImplemented={handleNotImplemented}
-        socialLinks={socialLinks}
-      />
-      {/* <Toaster /> */}
-    </div>
+        <section className="stop long" data-stop="chai">
+          <div className="say">
+            <h2>{chai.title}</h2>
+            <p>{chai.text}</p>
+          </div>
+        </section>
+
+        <div id="work">
+          {projects.map((p) => (
+            <section className="stop" key={p.id} data-stop={p.id} aria-label={p.title}>
+              <div className="say">
+                <h2>{p.title}</h2>
+                <p>{p.text}</p>
+                <p className="tech">{p.tech}</p>
+                {(p.live || p.code) && (
+                  <p className="go">
+                    {p.live && <Out className="btn" href={p.live} aria-label={`Open ${p.title}`}>Open it</Out>}
+                    {p.code && <Out className="btn quiet" href={p.code} aria-label={`${p.title} code on GitHub`}>Code</Out>}
+                  </p>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <section className="stop" id="experience" data-stop="experience">
+          <div className="say">
+            <h2>Pinned to the wall</h2>
+            <ol>
+              {experience.map((e) => (
+                <li key={e.title}>
+                  <h3>{e.title}</h3>
+                  <p className="tech">{e.role}, {e.when}</p>
+                  <p>{e.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="stop" id="about" data-stop="about">
+          <div className="say">
+            <h2>{about.title}</h2>
+            {about.text.map((t) => <p key={t}>{t}</p>)}
+            <dl>
+              {Object.entries(skills).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.join(", ")}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        <section className="stop" id="contact" data-stop="contact">
+          <Contact links={links} Out={Out} />
+        </section>
+      </main>
+    </>
   );
 }
-
-export default App;
